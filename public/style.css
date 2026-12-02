@@ -137,7 +137,7 @@ h3 { font-size: 22px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 7px 16px; border-radius: var(--radius); cursor: pointer;
-  border: 1px solid #4a2f1d; background: linear-gradient(180deg, #6b4429, #4a2f1d); color: var(--ink-light);
+  border: 1px solid #4a2f1d; background: linear-gradient(180deg, var(--paper), var(--paper-2)); color: var(--ink-light);
   font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .02em;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 4px rgba(0,0,0,.25);
 }
@@ -178,9 +178,9 @@ input:focus, textarea:focus, .btn:focus-visible, .tile:focus-visible, .mini-boar
 .tabs button {
   padding: 8px 22px 6px; border: 0; cursor: pointer; border-radius: 8px 8px 0 0;
   font-family: var(--display); font-weight: 700; font-size: 19px;
-  background: #cdb98d; color: var(--ink-light); box-shadow: inset 0 -6px 8px -6px rgba(0,0,0,.3);
+  background: #ffae00; color: var(--ink); box-shadow: inset 0 -6px 8px -6px rgba(0,0,0,.3);
 }
-.tabs button[aria-selected=true] { background: var(--paper); color: var(--ink); box-shadow: none; }
+.tabs button[aria-selected=true] { background: var(--paper); color: var(--ink-light); box-shadow: none; }
 .tabpanel { border-top-left-radius: var(--radius); }
 .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .card-entry {
@@ -209,7 +209,7 @@ input:focus, textarea:focus, .btn:focus-visible, .tile:focus-visible, .mini-boar
 .game-head h2 { margin-bottom: 4px; }
 .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .tile {
-  position: relative; aspect-ratio: 3 / 4; overflow: hidden; cursor: pointer; padding: 0;
+  position: relative; aspect-ratio: 3 / 3; overflow: hidden; cursor: pointer; padding: 0;
   border: 1px solid var(--paper-edge); border-radius: 3px; background: #fffaf0; text-align: center;
   box-shadow: 0 2px 4px rgba(0,0,0,.12); transition: transform .12s ease, box-shadow .12s ease;
 }
@@ -232,10 +232,6 @@ input:focus, textarea:focus, .btn:focus-visible, .tile:focus-visible, .mini-boar
   font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
 }
 .tile.read .flag { background: var(--forest); color: var(--paper); }
-.tile.planned { border: 2px dashed var(--ink-light); }
-.tile.planned img.cover, .tile.planned .nocover { opacity: .42; filter: grayscale(.6) sepia(.3); }
-.tile.planned .flag { background: var(--paper); color: var(--ink-light); border: 1px solid var(--ink-light); }
-.tile.planned .topic { align-items: flex-start; padding-top: 12px; }
 .tile.read .topic { display: none; }
 .tile.free { cursor: default; background: radial-gradient(circle at 50% 40%, #fff6dc, #ecd9a8); border: 1px solid var(--brass); }
 .tile.free:hover { transform: none; box-shadow: 0 2px 4px rgba(0,0,0,.12); }
@@ -247,7 +243,6 @@ input:focus, textarea:focus, .btn:focus-visible, .tile:focus-visible, .mini-boar
 .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 15px; color: var(--ink-light); }
 .legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
 .legend .l-read::before { background: var(--forest); }
-.legend .l-plan::before { border: 2px dashed var(--ink-light); }
 .legend .l-shelf::before { box-shadow: 0 0 0 2px var(--brass); }
 
 aside .paper + .paper { margin-top: 18px; }
@@ -287,8 +282,6 @@ aside .paper + .paper { margin-top: 18px; }
 .mini-board img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .mini-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 8px 0 0; }
 .mini-board .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2px; background: var(--navy); color: var(--paper); font-size: 9px; line-height: 1.05; text-align: center; overflow: hidden; }
-.mini-board .planned { border-style: dashed; border-color: var(--ink-light); }
-.mini-board .planned img, .mini-board .planned .noimg { opacity: .35; filter: grayscale(.6); }
 .mini-board .shelf { box-shadow: 0 0 0 2px var(--brass); }
 
 /* ---------- modal ---------- */

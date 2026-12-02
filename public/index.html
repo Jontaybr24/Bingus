@@ -130,10 +130,10 @@ function renderUserbar() {
   const role = me.isMaster ? 'Master' : me.isKeeper ? 'Keeper' : me.isGM ? 'GM' : '';
   bar.innerHTML = `<span class="who">Reading as <b>${esc(me.username)}</b>${role ? `<span class="role">${role}</span>` : ''}</span>
     <div class="navlinks">
-      <a class="btn ghost sm" href="#/">Games</a>
-      ${me.isGM ? '<a class="btn ghost sm" href="#/gm">GM</a>' : ''}
-      <button class="btn ghost sm" id="chpw">Password</button>
-      <button class="btn ghost sm" id="logout">Sign out</button>
+      <a class="btn sm" href="#/">Games</a>
+      ${me.isGM ? '<a class="btn sm" href="#/gm">GM</a>' : ''}
+      <button class="btn sm" id="chpw">Password</button>
+      <button class="btn sm" id="logout">Sign out</button>
     </div>`;
   $('#chpw').onclick = openChangePassword;
   $('#logout').onclick = async () => { await api('/logout', { method: 'POST' }).catch(() => {}); me = null; renderUserbar(); location.hash = '#/login'; };
@@ -211,14 +211,14 @@ function renderAuth(mode) {
   const reg = mode === 'register';
   app.innerHTML = `<section class="auth paper">
     <h2>${reg ? 'Make an Account' : 'Sign in'}</h2>
-    <p class="muted small">${reg ? 'Make an account to start or join a reading bingo.' : 'Welcome back to the Bingus Bingo Boogie'}</p>
+    <p class="muted small">${reg ? 'Make an account to start or join a bingo.' : 'Welcome back to the Bingus Bingo Boogie'}</p>
     <form id="authForm">
       <div class="field"><label for="u">Username</label><input type="text" id="u" autocomplete="username" required></div>
       <div class="field"><label for="p">Password</label><input type="password" id="p" autocomplete="${reg ? 'new-password' : 'current-password'}" required></div>
       <p class="error" id="err"></p>
       <button class="btn primary" type="submit">${reg ? 'Create account' : 'Sign in'}</button>
     </form>
-    <p class="switch">${reg ? 'Already have a card? <a href="#/login">Sign in</a>' : 'New here? <a href="#/register">Become a Bingus</a>'}</p>
+    <p class="switch">${reg ? 'Already have an account? <a href="#/login">Sign in</a>' : 'New here? <a href="#/register">Become a Bingus</a>'}</p>
   </section>`;
   $('#u').focus();
   $('#authForm').onsubmit = async (e) => {
@@ -531,7 +531,7 @@ function drawGame() {
         <ul class="players">${ranked.map((p, i) => `<li class="${[p.id === me.id && 'me', p.id === card?.id && 'viewing'].filter(Boolean).join(' ')}">
           <button type="button" class="pick" data-view="${esc(p.id)}" title="See ${p.id === me.id ? 'your' : esc(p.username) + '&#39;s'} card" aria-label="See ${p.id === me.id ? 'your' : esc(p.username) + '&#39;s'} card"${p.id === card?.id ? ' aria-current="true"' : ''}></button>
           <span class="rank">${i + 1}</span>
-          <span class="pname" title="${esc(p.username)}">${esc(p.username)}${p.id === me.id ? ' (you)' : ''}<small>${p.read} read · ${p.planned} planned</small></span>
+          <span class="pname" title="${esc(p.username)}">${esc(p.username)}${p.id === me.id ? ' (you)' : ''}<small>${p.read} squares</small></span>
           <span class="shelf-count" title="${p.shelves} shelves (bingos)">${miniBooks(p.shelves, p.id)}${p.shelves}</span>
           ${mine && p.id !== me.id ? friendButton(p) : ''}
         </li>`).join('')}</ul>
@@ -571,7 +571,7 @@ function drawGame() {
 function boardHTML(player) {
   const lit = shelfPositions(player);
   return player.order.map((tileId, pos) => {
-    if (tileId === null) return `<div class="tile free${lit.has(pos) ? ' shelf' : ''}" aria-label="Free space" title="Free space — counts as read"><span class="topic"><span class="free-mark">Free</span><span class="free-sub">space</span></span></div>`;
+    if (tileId === null) return `<div class="tile free${lit.has(pos) ? ' shelf' : ''}" aria-label="Free space" title="Free space"><span class="topic"><span class="free-mark">Free</span><span class="free-sub">space</span></span></div>`;
     const tile = game.tiles[tileId];
     const sq = player.squares[tileId];
     const cls = ['tile', sq?.status, lit.has(pos) ? 'shelf' : ''].filter(Boolean).join(' ');
@@ -598,7 +598,7 @@ function otherHTML(p, tiles = game.tiles, tag = '', canOpen = false) {
       const inner = sq ? (sq.book.cover ? `<img src="${esc(sq.book.cover)}" alt="" loading="lazy">` : `<span class="noimg">${esc(sq.book.title)}</span>`) : '';
       return `<button type="button" class="${cls}" data-tile="${tileId}" title="${esc(tip)}" aria-label="${esc(tip)}">${inner}</button>`;
     }).join('')}</div>
-    <div class="mini-foot"><span class="muted small">${p.read} read · ${p.planned} planned</span>
+    <div class="mini-foot"><span class="muted small">${p.read} read</span>
       ${canOpen ? `<button type="button" class="linkish small" data-view="${esc(p.id)}">View full card</button>` : ''}</div>
   </article>`;
 }
@@ -677,10 +677,8 @@ function openTile(tileId) {
     const book = { ...found[Number(btn.dataset.i)], description: '' };
     current.innerHTML = bookDetailHTML(book, 'Selected', true) + `<div class="actions">
       <button class="btn green" id="doRead" ${game.status !== 'active' ? 'disabled title="You can log finished books once the game starts"' : ''}>I've read it</button>
-      <button class="btn" id="doPlan">Plan to read</button></div>
       <hr style="border:0;border-top:1px dotted var(--paper-edge);margin:18px 0 8px">`;
     $('#doRead', modal).onclick = () => setSquare(tileId, 'read', book);
-    $('#doPlan', modal).onclick = () => setSquare(tileId, 'planned', book);
     modal.parentElement.scrollTop = 0;
     try {
       const { description } = await api('/books/description?key=' + encodeURIComponent(book.key));

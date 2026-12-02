@@ -1,6 +1,14 @@
 {
-  "version": "v0.0.0",
+  "version": "v0.0.1",
   "history": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-02",
+      "notes": [
+        "Color scheme updated to a circus theme (reds, yellows, and blues) to match the Bingus branding.",
+        "Removed the 'planned' state for tiles, simplifying the game mechanics to only track " 
+        ]
+    },
     {
       "version": "v0.0.0",
       "date": "2026-12-02",
