@@ -3,377 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bookworm</title>
+<title>Bingus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-:root {
-  --wood-dark: #1e130d;
-  --wood: #3a2417;
-  --wood-light: #5b3a24;
-  --paper: #f4ead3;
-  --paper-2: #ebdfc2;
-  --paper-edge: #d6c49c;
-  --ink: #2a2017;
-  --ink-soft: #5d4c3a;
-  --brass: #c9a45c;
-  --brass-bright: #e8cf8f;
-  --oxblood: #7a2e2a;
-  --forest: #2f5140;
-  --navy: #26375a;
-  --danger: #8f2d22;
-  --radius: 4px;
-  --shadow: 0 10px 30px rgba(0,0,0,.45);
-  --serif: 'EB Garamond', Georgia, serif;
-  --display: 'Cormorant Garamond', Georgia, serif;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  min-height: 100vh;
-  font-family: var(--serif);
-  font-size: 18px;
-  color: var(--ink);
-  background-color: var(--wood-dark);
-  background-image:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 9px),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 1px, transparent 1px 37px),
-    radial-gradient(ellipse at 50% -10%, #4a2e1c 0%, var(--wood-dark) 70%);
-  background-attachment: fixed;
-}
-button, input, textarea, select { font: inherit; color: inherit; }
-a { color: var(--oxblood); }
-[hidden] { display: none !important; }
-
-/* ---------- title: a shelf of books, one letter per spine ---------- */
-/* --s scales the whole shelf: full size on the sign-in page, compact beside the menus everywhere else. */
-header.top {
-  --s: .46;
-  max-width: 1280px; margin: 0 auto; padding: 14px 16px 0;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
-}
-body.auth-mode header.top { --s: 1; flex-direction: column; align-items: center; padding-top: 44px; }
-.shelf-title { position: relative; display: inline-flex; flex-direction: column; text-decoration: none; }
-.shelf-title h1 { margin: 0; display: flex; align-items: flex-end; gap: calc(3px * var(--s) + 1px); padding: 0 calc(14px * var(--s)); }
-.spine {
-  --h: 108px; --w: 52px; --c: #7a2e2a; --t: var(--brass-bright);
-  --b1: calc(9px * var(--s)); --b2: calc(11px * var(--s)); --b3: calc(15px * var(--s)); --b4: calc(16px * var(--s) + .5px);
-  width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s));
-  display: flex; align-items: center; justify-content: center;
-  position: relative;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.10) 28%, rgba(255,255,255,.02) 55%, rgba(0,0,0,.30)),
-    var(--c);
-  border-radius: 3px 3px 1px 1px;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 2px 0 3px rgba(0,0,0,.35);
-  font-family: 'Abril Fatface', var(--display);
-  font-size: calc(var(--w) * var(--s) * .62);
-  color: var(--t);
-  text-shadow: 0 1px 0 rgba(0,0,0,.35);
-  font-weight: 400; line-height: 1;
-  transform-origin: bottom left;
-}
-/* The gilt bands top and bottom are borders, not hard-edged gradients: borders stay smooth on the leaning spine. */
-.spine::before, .spine::after {
-  content: ''; position: absolute; left: 0; right: 0; box-sizing: border-box; pointer-events: none;
-  height: calc(var(--b4) - var(--b1)); border: 0 solid var(--t);
-}
-.spine::before { top: var(--b1); border-top-width: calc(var(--b2) - var(--b1)); border-bottom-width: calc(var(--b4) - var(--b3)); }
-.spine::after { bottom: var(--b1); border-bottom-width: calc(var(--b2) - var(--b1)); border-top-width: calc(var(--b4) - var(--b3)); }
-.spine.lean { transform: rotate(5deg) translateX(calc(4px * var(--s))); margin-left: calc(6px * var(--s));
-  backface-visibility: hidden; outline: 1px solid transparent; }
-.plank {
-  height: calc(16px * var(--s) + 3px); margin-top: 0;
-  background: linear-gradient(180deg, #7a5131 0%, #5b3a24 45%, #3a2417 100%);
-  border-radius: 2px;
-  box-shadow: 0 8px 12px -4px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.15);
-}
-.plank::after { content: ''; display: block; height: 5px; margin: calc(16px * var(--s)) 10px 0; background: rgba(0,0,0,.35); filter: blur(4px); }
-
-nav.userbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; padding-bottom: 10px; color: var(--paper-2); font-size: 16px; }
-/* The row of buttons scrolls sideways inside itself when the screen is too narrow, so it never widens the page. */
-nav.userbar .navlinks {
-  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0;
-  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(232,207,143,.4) transparent;
-}
-nav.userbar .navlinks > * { flex: none; white-space: nowrap; }
-nav.userbar .navlinks .btn:focus-visible { outline-offset: -3px; } /* inside the button: the scroller would clip a ring drawn outside */
-.badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--oxblood); color: var(--paper); font-family: var(--serif); font-size: 13px; line-height: 18px; text-align: center; }
-.invite-strip { margin-bottom: 16px; padding: 14px 16px; border: 1px solid var(--paper-edge); border-left: 4px solid var(--oxblood); background: #fffaf0; border-radius: 3px; }
-.invite-strip .list li { border-bottom: 0; }
-.checklist { max-height: 300px; overflow: auto; border: 1px solid var(--paper-edge); background: #fffaf0; border-radius: var(--radius); padding: 6px; margin: 10px 0; }
-.checklist label { font-family: var(--serif); font-weight: 400; display: flex; gap: 10px; align-items: center; padding: 6px; margin: 0; cursor: pointer; border-radius: 3px; }
-.checklist label:hover { background: rgba(0,0,0,.04); }
-.checklist input { accent-color: var(--oxblood); width: 17px; height: 17px; }
-.checklist .muted { margin-left: auto; font-size: 14px; }
-.empty-invite { margin-top: 18px; padding: 16px; border: 2px dashed var(--paper-edge); border-radius: 4px; text-align: center; }
-.players .friend-btn { flex: none; }
-.friend-btn .short { display: none; }
-.players li.compact .friend-btn .full { display: none; }
-.players li.compact .friend-btn .short { display: inline; }
-.players li.compact .friend-btn { min-width: 28px; padding-left: 6px; padding-right: 6px; font-size: 16px; }
-.players li { gap: 8px; }
-.shelf-count { flex: none; }
-.lib-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
-.lib-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.lib-tools input { width: 240px; max-width: 100%; }
-.seg { display: inline-flex; border: 1px solid #4a2f1d; border-radius: var(--radius); overflow: hidden; }
-.seg button { border: 0; padding: 6px 12px; cursor: pointer; background: #fffaf0; font-family: var(--display); font-weight: 700; font-size: 16px; }
-.seg button[aria-pressed=true] { background: linear-gradient(180deg, #6b4429, #4a2f1d); color: var(--paper); }
-.archive { border: 1px solid var(--paper-edge); border-left: 4px solid var(--wood-light); background: #fffaf0; border-radius: 3px; padding: 12px 16px; margin-bottom: 10px; }
-.archive summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; list-style: none; }
-.archive summary::-webkit-details-marker { display: none; }
-.archive summary::before { content: '▸'; color: var(--ink-soft); transition: transform .15s; }
-.archive[open] summary::before { transform: rotate(90deg); }
-.archive .a-name { font-family: var(--display); font-weight: 700; font-size: 21px; }
-.archive .other { box-shadow: 0 2px 6px rgba(0,0,0,.15), inset 0 0 0 1px var(--paper-edge); }
-nav.userbar .who { font-style: italic; margin-right: 6px; }
-nav.userbar .role { font-family: var(--display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: var(--brass); margin-left: 4px; }
-
-/* ---------- common ---------- */
-main { max-width: 1280px; margin: 0 auto; padding: 22px 16px 90px; }
-.paper {
-  background: linear-gradient(180deg, var(--paper), var(--paper-2));
-  border-radius: var(--radius);
-  box-shadow: var(--shadow), inset 0 0 0 1px var(--paper-edge);
-  padding: 24px;
-}
-h2, h3 { font-family: var(--display); font-weight: 700; margin: 0 0 12px; line-height: 1.1; }
-h2 { font-size: 30px; }
-h3 { font-size: 22px; }
-.muted { color: var(--ink-soft); }
-.small { font-size: 15px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 7px 16px; border-radius: var(--radius); cursor: pointer;
-  border: 1px solid #4a2f1d; background: linear-gradient(180deg, #6b4429, #4a2f1d); color: var(--paper);
-  font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .02em;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 4px rgba(0,0,0,.25);
-}
-.btn:hover { filter: brightness(1.12); }
-.btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
-.btn.primary { background: linear-gradient(180deg, #8e3a33, var(--oxblood)); border-color: #5b211e; }
-.btn.green { background: linear-gradient(180deg, #3d6853, var(--forest)); border-color: #1f372b; }
-.btn.ghost { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
-.btn.danger { background: transparent; color: var(--danger); border-color: var(--danger); box-shadow: none; }
-.btn.sm { padding: 3px 10px; font-size: 15px; }
-nav.userbar .btn.ghost { color: var(--paper-2); }
-label { display: block; font-family: var(--display); font-weight: 700; font-size: 17px; margin-bottom: 4px; }
-input[type=text], input[type=password], input[type=date], input[type=search], textarea {
-  width: 100%; padding: 8px 10px; border-radius: var(--radius);
-  border: 1px solid var(--paper-edge); background: #fffaf0; box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
-}
-input:focus, textarea:focus, .btn:focus-visible, .tile:focus-visible, .mini-board button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
-.field { margin-bottom: 14px; }
-.row { display: flex; gap: 12px; flex-wrap: wrap; }
-.row > .field { flex: 1 1 180px; }
-.error { color: var(--danger); min-height: 1.3em; font-style: italic; }
-.stamp {
-  display: inline-block; padding: 1px 8px; border-radius: 3px; font-family: var(--display); font-weight: 700;
-  font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid currentColor;
-}
-.stamp.active { color: var(--forest); }
-.stamp.upcoming { color: var(--navy); }
-.stamp.ended { color: var(--ink-soft); }
-.stamp.keeper { color: var(--oxblood); }
-
-/* ---------- auth ---------- */
-.auth { max-width: 420px; margin: 30px auto; }
-.auth .switch { margin-top: 14px; font-size: 16px; }
-.linkish { background: none; border: 0; padding: 0; color: var(--oxblood); text-decoration: underline; cursor: pointer; }
-
-/* ---------- lobby ---------- */
-.tabs { display: flex; gap: 4px; padding-left: 12px; }
-.tabs button {
-  padding: 8px 22px 6px; border: 0; cursor: pointer; border-radius: 8px 8px 0 0;
-  font-family: var(--display); font-weight: 700; font-size: 19px;
-  background: #cdb98d; color: var(--ink-soft); box-shadow: inset 0 -6px 8px -6px rgba(0,0,0,.3);
-}
-.tabs button[aria-selected=true] { background: var(--paper); color: var(--ink); box-shadow: none; }
-.tabpanel { border-top-left-radius: var(--radius); }
-.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-.card-entry {
-  text-align: left; cursor: pointer; padding: 14px 16px 12px; border-radius: 3px;
-  border: 1px solid var(--paper-edge);
-  background:
-    linear-gradient(180deg, transparent 30px, #c9d6e3 30px 31px, transparent 31px) top / 100% 100% no-repeat,
-    repeating-linear-gradient(180deg, transparent 0 23px, rgba(80,110,150,.18) 23px 24px) 0 31px / 100% calc(100% - 31px) no-repeat,
-    #fffaf0;
-  box-shadow: 0 2px 5px rgba(0,0,0,.12);
-  transition: transform .12s ease, box-shadow .12s ease;
-}
-.card-entry:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,.18); }
-.card-entry .name { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; }
-.card-entry .meta { font-size: 15px; color: var(--ink-soft); line-height: 24px; margin-top: 4px; }
-.picker { max-height: 340px; overflow: auto; border: 1px solid var(--paper-edge); background: #fffaf0; border-radius: var(--radius); padding: 6px; columns: 2 260px; column-gap: 12px; }
-.picker label { font-family: var(--serif); font-weight: 400; font-size: 16px; display: flex; gap: 8px; align-items: flex-start; padding: 3px 4px; margin: 0; break-inside: avoid; cursor: pointer; border-radius: 3px; }
-.picker label:hover { background: rgba(0,0,0,.04); }
-.picker input { margin-top: 5px; accent-color: var(--oxblood); }
-.counter { font-family: var(--display); font-weight: 700; }
-.counter.over { color: var(--danger); }
-
-/* ---------- game ---------- */
-.game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
-.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.game-head h2 { margin-bottom: 4px; }
-.board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.tile {
-  position: relative; aspect-ratio: 3 / 4; overflow: hidden; cursor: pointer; padding: 0;
-  border: 1px solid var(--paper-edge); border-radius: 3px; background: #fffaf0; text-align: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,.12); transition: transform .12s ease, box-shadow .12s ease;
-}
-.tile:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,.2); }
-.tile .topic {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px;
-  font-family: var(--display); font-weight: 700; font-size: clamp(12px, 1.25vw, 17px); line-height: 1.15;
-}
-.tile img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tile .nocover { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(255,255,255,.08) 30%, rgba(0,0,0,.2)), var(--navy); }
-.tile .caption {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 6px 6px; text-align: left;
-  background: linear-gradient(180deg, transparent, rgba(20,12,6,.88) 45%);
-  color: var(--paper); font-size: clamp(11px, 1vw, 14px); line-height: 1.15;
-}
-.tile .caption b { display: block; font-weight: 600; }
-.tile .caption i { opacity: .8; }
-.tile .flag {
-  position: absolute; top: 6px; right: 6px; padding: 0 6px; border-radius: 2px;
-  font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-}
-.tile.read .flag { background: var(--forest); color: var(--paper); }
-.tile.planned { border: 2px dashed var(--ink-soft); }
-.tile.planned img.cover, .tile.planned .nocover { opacity: .42; filter: grayscale(.6) sepia(.3); }
-.tile.planned .flag { background: var(--paper); color: var(--ink-soft); border: 1px solid var(--ink-soft); }
-.tile.planned .topic { align-items: flex-start; padding-top: 12px; }
-.tile.read .topic { display: none; }
-.tile.free { cursor: default; background: radial-gradient(circle at 50% 40%, #fff6dc, #ecd9a8); border: 1px solid var(--brass); }
-.tile.free:hover { transform: none; box-shadow: 0 2px 4px rgba(0,0,0,.12); }
-.tile.free .topic { flex-direction: column; gap: 2px; }
-.free-mark { font-family: 'Abril Fatface', var(--display); font-weight: 400; font-size: clamp(16px, 2vw, 28px); color: var(--oxblood); letter-spacing: .04em; }
-.free-sub { font-family: var(--display); font-size: clamp(10px, 1vw, 14px); text-transform: uppercase; letter-spacing: .14em; color: var(--ink-soft); }
-.mini-board .free .noimg { background: #ecd9a8; color: var(--oxblood); font-weight: 700; letter-spacing: .05em; }
-.tile.shelf { box-shadow: 0 0 0 3px var(--brass), 0 4px 10px rgba(0,0,0,.25); }
-.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 15px; color: var(--ink-soft); }
-.legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
-.legend .l-read::before { background: var(--forest); }
-.legend .l-plan::before { border: 2px dashed var(--ink-soft); }
-.legend .l-shelf::before { box-shadow: 0 0 0 2px var(--brass); }
-
-aside .paper + .paper { margin-top: 18px; }
-.code-box { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-.code-box code { font-family: 'Abril Fatface', var(--display); font-size: 26px; letter-spacing: .14em; color: var(--oxblood); }
-.players { list-style: none; margin: 0; padding: 0; }
-.players li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dotted var(--paper-edge); }
-.players li:last-child { border-bottom: 0; }
-.players .rank { width: 22px; text-align: center; font-family: var(--display); font-weight: 700; color: var(--ink-soft); }
-.players .pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.players .pname small { display: block; color: var(--ink-soft); font-size: 14px; }
-.players .me .pname { font-weight: 600; }
-/* The readers list is also a switcher: a row puts that reader's card on the big board. The button is invisible and covers the
-   whole row (a little past it, so the highlight has room); the friend button sits above it so it still works. */
-.players li { position: relative; }
-.players .pick { position: absolute; inset: 0 -6px; padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; }
-.players .pick:hover { background: rgba(0,0,0,.05); }
-.players .pick:focus-visible { outline: 2px solid var(--oxblood); outline-offset: -2px; }
-.players li.viewing .pick { background: rgba(201,164,92,.2); box-shadow: inset 3px 0 0 var(--brass); }
-.players button.friend-btn { position: relative; z-index: 1; }
-.viewing-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px 12px; border: 1px solid var(--paper-edge); border-left: 4px solid var(--brass); background: #fffaf0; border-radius: 3px; }
-.shelf-count { display: flex; align-items: flex-end; gap: 6px; font-family: var(--display); font-weight: 700; font-size: 22px; }
-.mini-books { display: inline-flex; align-items: flex-end; gap: 1px; height: 20px; }
-.mini-books i { display: block; width: 5px; border-radius: 1px 1px 0 0; }
-
-.others { margin-top: 28px; }
-.others > h3 { color: var(--paper); margin-left: 4px; }
-.others-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.other { padding: 16px; }
-.other header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-.other header b { font-family: var(--display); font-size: 20px; }
-.mini-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
-/* Each small tile is a button, so tapping it opens a read-only look at that tile; the free space is a plain box. */
-.mini-board > * { position: relative; aspect-ratio: 3 / 4; border-radius: 2px; overflow: hidden; background: #e4d6b5; border: 1px solid var(--paper-edge); padding: 0; }
-.mini-board button { cursor: pointer; }
-.mini-board button:hover { filter: brightness(1.1); }
-.mini-board img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.mini-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 8px 0 0; }
-.mini-board .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2px; background: var(--navy); color: var(--paper); font-size: 9px; line-height: 1.05; text-align: center; overflow: hidden; }
-.mini-board .planned { border-style: dashed; border-color: var(--ink-soft); }
-.mini-board .planned img, .mini-board .planned .noimg { opacity: .35; filter: grayscale(.6); }
-.mini-board .shelf { box-shadow: 0 0 0 2px var(--brass); }
-
-/* ---------- modal ---------- */
-.overlay { position: fixed; inset: 0; background: rgba(15,9,5,.7); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px 16px; z-index: 50; overflow: auto; }
-.modal { width: 100%; max-width: 640px; position: relative; }
-.modal .close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: var(--ink-soft); }
-.modal .eyebrow { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; color: var(--oxblood); }
-.results { list-style: none; margin: 10px 0 0; padding: 0; max-height: 46vh; overflow: auto; }
-.results li button { display: flex; gap: 12px; width: 100%; text-align: left; padding: 8px; border: 0; border-bottom: 1px dotted var(--paper-edge); background: none; cursor: pointer; align-items: center; }
-.results li button:hover { background: rgba(0,0,0,.05); }
-.results img, .results .ph { width: 42px; height: 62px; object-fit: cover; flex: none; border-radius: 2px; background: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
-.results .t { font-weight: 600; line-height: 1.2; }
-.results .a { font-size: 15px; color: var(--ink-soft); }
-.book-detail { display: flex; gap: 18px; margin: 10px 0 16px; }
-.book-detail img, .book-detail .ph { width: 120px; height: 180px; object-fit: cover; flex: none; border-radius: 2px; background: var(--navy); box-shadow: 0 4px 10px rgba(0,0,0,.35); }
-.book-detail h3 { margin-bottom: 2px; }
-.book-detail .desc { font-size: 16px; line-height: 1.45; margin-top: 8px; max-height: 190px; overflow: auto; }
-.actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-/* ---------- gamemaster ---------- */
-.gm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-.list { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow: auto; }
-.list li { display: flex; align-items: center; gap: 10px; padding: 6px 2px; border-bottom: 1px dotted var(--paper-edge); }
-.list li span { flex: 1; }
-
-/* ---------- version token ---------- */
-#version {
-  position: fixed; left: 14px; bottom: 14px; z-index: 40; cursor: pointer;
-  padding: 4px 12px; border-radius: 2px; border: 1px solid #8a6a32;
-  background: linear-gradient(180deg, #f1dfae, #d7bd7c); color: #3a2a12;
-  font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .05em;
-  box-shadow: 0 3px 8px rgba(0,0,0,.45);
-}
-.history { list-style: none; padding: 0; margin: 0; }
-.history li { padding: 10px 0; border-bottom: 1px dotted var(--paper-edge); }
-.history li b { font-family: var(--display); font-size: 19px; }
-
-.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 18px; border-radius: var(--radius); z-index: 60; box-shadow: var(--shadow); }
-
-@media (max-width: 1000px) {
-  .game-layout { grid-template-columns: 1fr; }
-  .others-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* minmax(0, 1fr), not 1fr: a column can't grow to fit its widest row (a reader with five buttons), so the page doesn't widen. */
-  .gm-grid { grid-template-columns: minmax(0, 1fr); }
-  .gm-grid .list li { flex-wrap: wrap; row-gap: 6px; }
-}
-@media (max-width: 640px) {
-  body { font-size: 17px; }
-  header.top { --s: .4; }
-  body.auth-mode header.top { --s: .62; }
-  nav.userbar .who { flex-basis: 100%; }
-  .paper { padding: 16px; }
-  .board { gap: 4px; }
-  .tile .topic { font-size: 10px; padding: 3px; }
-  .tile .caption { font-size: 9px; padding: 10px 3px 3px; }
-  .tile .flag { font-size: 8px; top: 3px; right: 3px; padding: 0 3px; }
-  .others-grid { grid-template-columns: 1fr; }
-  .book-detail { flex-direction: column; }
-  /* A reader can have up to five buttons: the name gets its own line and the buttons wrap beneath it. */
-  .gm-grid .readers li > span { flex-basis: 100%; }
-  /* Too many tabs for the screen? The row scrolls sideways inside itself instead of widening the whole page. */
-  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(232,207,143,.4) transparent; }
-  .tabs button { flex: none; white-space: nowrap; }
-  .tabs button:focus-visible { outline-offset: -3px; } /* inside the button: the scroller would clip a ring drawn outside */
-}
-@media (max-width: 340px) {
-  body.auth-mode header.top { --s: .54; } /* the sign-in title is a few pixels too wide for 320px screens */
-}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top">
-  <a class="shelf-title" href="#/" aria-label="Bookworm, home">
-    <h1 id="title"></h1>
-    <div class="plank"></div>
+  <a class="shelf-title" href="#/" aria-label="Bingus, home">
+    <h1 id="title">Bingus</h1>
   </a>
   <nav class="userbar" id="userbar" hidden></nav>
 </header>
@@ -388,13 +27,6 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 let me = null;
 let pollTimer = null;
 
-// ---------- title shelf ----------
-const SPINES = [
-  ['B', '#7a2e2a', 112, 54], ['O', '#2f5140', 100, 50], ['O', '#26375a', 117, 52], ['K', '#b08227', 104, 56, '#2a1c0a'],
-  ['W', '#5a2f4f', 119, 62], ['O', '#2c5a5f', 98, 50], ['R', '#9a4a24', 110, 52], ['M', '#3b4430', 106, 58, null, true],
-];
-$('#title').innerHTML = SPINES.map(([l, c, h, w, t, lean]) =>
-  `<span class="spine${lean ? ' lean' : ''}" style="--c:${c};--h:${h}px;--w:${w}px;${t ? `--t:${t};` : ''}">${l}</span>`).join('');
 
 // ---------- api ----------
 async function api(path, opts = {}) {
@@ -485,7 +117,7 @@ fetch('/version.json', { cache: 'no-cache' }).then((r) => r.json()).then((v) => 
 }).catch(() => {});
 $('#version').onclick = () => {
   if (!versionInfo) return;
-  openModal(`<p class="eyebrow">Colophon</p><h2>Version history</h2>
+  openModal(`<h2>Version history</h2>
     <ul class="history">${versionInfo.history.map((h) => `<li><b>${esc(h.version)}</b> <span class="muted small">${esc(h.date)}</span>
       <ul class="small">${h.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></li>`).join('')}</ul>`);
 };
@@ -578,16 +210,15 @@ window.addEventListener('hashchange', route);
 function renderAuth(mode) {
   const reg = mode === 'register';
   app.innerHTML = `<section class="auth paper">
-    <p class="eyebrow" style="font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--oxblood);margin:0 0 4px">Library card</p>
-    <h2>${reg ? 'Get a library card' : 'Sign in'}</h2>
-    <p class="muted small">${reg ? 'Make an account to start or join a reading bingo.' : 'Welcome back to the stacks.'}</p>
+    <h2>${reg ? 'Make an Account' : 'Sign in'}</h2>
+    <p class="muted small">${reg ? 'Make an account to start or join a reading bingo.' : 'Welcome back to the Bingus Bingo Boogie'}</p>
     <form id="authForm">
       <div class="field"><label for="u">Username</label><input type="text" id="u" autocomplete="username" required></div>
       <div class="field"><label for="p">Password</label><input type="password" id="p" autocomplete="${reg ? 'new-password' : 'current-password'}" required></div>
       <p class="error" id="err"></p>
       <button class="btn primary" type="submit">${reg ? 'Create account' : 'Sign in'}</button>
     </form>
-    <p class="switch">${reg ? 'Already have a card? <a href="#/login">Sign in</a>' : 'New here? <a href="#/register">Get a library card</a>'}</p>
+    <p class="switch">${reg ? 'Already have a card? <a href="#/login">Sign in</a>' : 'New here? <a href="#/register">Become a Bingus</a>'}</p>
   </section>`;
   $('#u').focus();
   $('#authForm').onsubmit = async (e) => {
