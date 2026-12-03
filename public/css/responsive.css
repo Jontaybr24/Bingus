@@ -1,0 +1,30 @@
+/* Narrow screens. These rules come last on purpose: they override the ones above. */
+@media (max-width: 1000px) {
+  .game-layout { grid-template-columns: 1fr; }
+  .others-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* minmax(0, 1fr), not 1fr: a column can't grow to fit its widest row (a reader with five buttons), so the page doesn't widen. */
+  .gm-grid { grid-template-columns: minmax(0, 1fr); }
+  .gm-grid .list li { flex-wrap: wrap; row-gap: 6px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  header.top { --s: .4; }
+  body.auth-mode header.top { --s: .62; }
+  nav.userbar .who { flex-basis: 100%; }
+  .paper { padding: 16px; }
+  .board { gap: 4px; }
+  .tile .topic { font-size: 10px; padding: 3px; }
+  .tile .caption { font-size: 9px; padding: 10px 3px 3px; }
+  .tile .flag { font-size: 8px; top: 3px; right: 3px; padding: 0 3px; }
+  .others-grid { grid-template-columns: 1fr; }
+  .book-detail { flex-direction: column; }
+  /* A reader can have up to five buttons: the name gets its own line and the buttons wrap beneath it. */
+  .gm-grid .readers li > span { flex-basis: 100%; }
+  /* Too many tabs for the screen? The row scrolls sideways inside itself instead of widening the whole page. */
+  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(232,207,143,.4) transparent; }
+  .tabs button { flex: none; white-space: nowrap; }
+  .tabs button:focus-visible { outline-offset: -3px; } /* inside the button: the scroller would clip a ring drawn outside */
+}
+@media (max-width: 340px) {
+  body.auth-mode header.top { --s: .54; } /* the sign-in title is a few pixels too wide for 320px screens */
+}

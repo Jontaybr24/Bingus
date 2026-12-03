@@ -1,0 +1,38 @@
+/* Colors and fonts (the variables), and the rules for the page as a whole. */
+
+:root {
+  --base-bg: #0a2855;
+  --wood: #3a2417;
+  --wood-light: #5b3a24;
+  --paper: #fa4646;
+  --paper-2: #b51010;
+  --ink: #000000;
+  --ink-light: #ffffff;
+  --brass: #c9a45c;
+  --brass-bright: #eeba36;
+  --bingus: #38b810;
+  --forest: #2f5140;
+  --navy: #26375a;
+  --danger: #8f2d22;
+  --radius: 4px;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+  --serif: 'EB Garamond', Georgia, serif;
+  --display: 'Cormorant Garamond', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+  background-color: var(--base-bg);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 1px, transparent 1px 37px),
+    radial-gradient(ellipse at 50% -10%, #003fad 0%, var(--base-bg) 70%);
+  background-attachment: fixed;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: var(--bingus); }
+[hidden] { display: none !important; }
