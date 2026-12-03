@@ -1,0 +1,5 @@
+/* The sign-in and register screen. */
+/* ---------- auth ---------- */
+.auth { max-width: 420px; margin: 30px auto; }
+.auth .switch { margin-top: 14px; font-size: 16px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--bingus); text-decoration: underline; cursor: pointer; }

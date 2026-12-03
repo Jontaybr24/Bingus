@@ -1,0 +1,17 @@
+/* Modal dialogs: the overlay, the book search results, the book detail. */
+/* ---------- modal ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(15,9,5,.7); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px 16px; z-index: 50; overflow: auto; }
+.modal { width: 100%; max-width: 640px; position: relative; }
+.modal .close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: var(--ink-light); }
+.modal .eyebrow { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; color: var(--bingus); }
+.results { list-style: none; margin: 10px 0 0; padding: 0; max-height: 46vh; overflow: auto; }
+.results li button { display: flex; gap: 12px; width: 100%; text-align: left; padding: 8px; border: 0; border-bottom: 1px dotted var(--paper-edge); background: none; cursor: pointer; align-items: center; }
+.results li button:hover { background: rgba(0,0,0,.05); }
+.results img, .results .ph { width: 42px; height: 62px; object-fit: cover; flex: none; border-radius: 2px; background: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.results .t { font-weight: 600; line-height: 1.2; }
+.results .a { font-size: 15px; color: var(--ink-light); }
+.book-detail { display: flex; gap: 18px; margin: 10px 0 16px; }
+.book-detail img, .book-detail .ph { width: 120px; height: 180px; object-fit: cover; flex: none; border-radius: 2px; background: var(--navy); box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+.book-detail h3 { margin-bottom: 2px; }
+.book-detail .desc { font-size: 16px; line-height: 1.45; margin-top: 8px; max-height: 190px; overflow: auto; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
