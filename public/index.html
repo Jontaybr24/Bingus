@@ -3,10 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bingus</title>
+<title>Bingus — Weekly &amp; Daily Bingo</title>
+<meta name="description" content="Weekly &amp; daily circus bingo with your crew.">
+<meta name="theme-color" content="#c82020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bingus">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/header.css">
 <link rel="stylesheet" href="/css/widgets.css">
@@ -21,25 +31,31 @@
 </head>
 <body>
 <header class="top">
-  <a class="shelf-title" href="#/" aria-label="Bingus, home">
-    <h1 id="title">Bingus</h1>
+  <a class="marquee-brand" href="#/" aria-label="Bingus, home">
+    <span class="marquee-awning" aria-hidden="true"></span>
+    <h1 id="title">
+      <span class="marquee-star" aria-hidden="true">★</span>
+      <span class="marquee-letters">BINGUS</span>
+      <span class="marquee-star" aria-hidden="true">★</span>
+    </h1>
+    <span class="marquee-sub">The Big Top Bingo Show</span>
   </a>
   <nav class="userbar" id="userbar" hidden></nav>
 </header>
 <main id="app"></main>
 <button id="version" type="button" title="Version history">v…</button>
 
-<!-- The page's script, in pieces. These are classic scripts and must stay in this order, without defer or async: they share
-     one global scope (me, game, app, $ and the like are used across files), and the last one starts the app. -->
+<!-- Classic scripts sharing one global scope; order matters and main.js boots the app. -->
 <script src="/js/core.js"></script>
-<script src="/js/shelf.js"></script>
+<script src="/js/bingo.js"></script>
 <script src="/js/modal.js"></script>
 <script src="/js/version.js"></script>
+<script src="/js/pwa.js"></script>
 <script src="/js/account.js"></script>
 <script src="/js/router.js"></script>
 <script src="/js/auth.js"></script>
 <script src="/js/lobby.js"></script>
-<script src="/js/library.js"></script>
+<script src="/js/archive.js"></script>
 <script src="/js/friends.js"></script>
 <script src="/js/view.js"></script>
 <script src="/js/create.js"></script>

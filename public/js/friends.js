@@ -1,10 +1,10 @@
-// The Friends tab.
+// Friends tab: incoming requests, friends list, and outgoing requests.
 'use strict';
 
 function renderFriends(panel, fr) {
   const row = (u, buttons) => `<li><span>${esc(u.username)}</span>${buttons}</li>`;
   panel.innerHTML = `<h2>Friends</h2>
-    <p class="muted small">Add friends from the readers list inside any game you share. Friends can invite each other to games.</p>
+    <p class="muted small">Add friends from the Players list inside any game you share. Friends can invite each other to new Bingus games.</p>
     ${fr.incoming.length ? `<h3>Friend requests</h3><ul class="list" style="margin-bottom:18px">${fr.incoming.map((u) => row(u,
       `<button class="btn green sm" data-accept="${esc(u.id)}">Accept</button><button class="btn ghost sm" data-drop="${esc(u.id)}">Decline</button>`)).join('')}</ul>` : ''}
     <h3>Your friends</h3>

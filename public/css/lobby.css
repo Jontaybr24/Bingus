@@ -1,30 +1,115 @@
-/* The lobby: tabs, the list of games, the tile picker. */
-/* ---------- lobby ---------- */
-.tabs { display: flex; gap: 4px; padding-left: 12px; }
+/* Lobby tabs, circus ticket game cards, and creation screen sections. */
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding-left: 10px;
+}
 .tabs button {
-  padding: 8px 22px 6px; border: 0; cursor: pointer; border-radius: 8px 8px 0 0;
-  font-family: var(--display); font-weight: 700; font-size: 19px;
-  background: #ffae00; color: var(--ink); box-shadow: inset 0 -6px 8px -6px rgba(0,0,0,.3);
+  padding: 10px 20px 8px;
+  border: 2px solid var(--gold-dark);
+  border-bottom: 0;
+  cursor: pointer;
+  border-radius: 10px 10px 0 0;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 16px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: var(--ink);
+  box-shadow: inset 0 -4px 8px -5px rgba(0, 0, 0, .25);
+  transition: filter .12s ease;
 }
-.tabs button[aria-selected=true] { background: var(--paper); color: var(--ink-light); box-shadow: none; }
+.tabs button:hover { filter: brightness(1.06); }
+.tabs button[aria-selected=true] {
+  background: var(--cream);
+  color: var(--tent-red-dark);
+  border-color: var(--gold);
+  box-shadow: none;
+  position: relative;
+  z-index: 2;
+}
 .tabpanel { border-top-left-radius: var(--radius); }
-.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-.card-entry {
-  text-align: left; cursor: pointer; padding: 14px 16px 12px; border-radius: 3px;
-  border: 1px solid var(--paper-edge);
-  background:
-    linear-gradient(180deg, transparent 30px, #c9d6e3 30px 31px, transparent 31px) top / 100% 100% no-repeat,
-    repeating-linear-gradient(180deg, transparent 0 23px, rgba(80,110,150,.18) 23px 24px) 0 31px / 100% calc(100% - 31px) no-repeat,
-    #fffaf0;
-  box-shadow: 0 2px 5px rgba(0,0,0,.12);
-  transition: transform .12s ease, box-shadow .12s ease;
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 14px;
 }
-.card-entry:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,.18); }
-.card-entry .name { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; }
-.card-entry .meta { font-size: 15px; color: var(--ink-light); line-height: 24px; margin-top: 4px; }
-.picker { max-height: 340px; overflow: auto; border: 1px solid var(--paper-edge); background: #fffaf0; border-radius: var(--radius); padding: 6px; columns: 2 260px; column-gap: 12px; }
-.picker label { font-family: var(--serif); font-weight: 400; font-size: 16px; display: flex; gap: 8px; align-items: flex-start; padding: 3px 4px; margin: 0; break-inside: avoid; cursor: pointer; border-radius: 3px; }
-.picker label:hover { background: rgba(0,0,0,.04); }
-.picker input { margin-top: 5px; accent-color: var(--bingus); }
-.counter { font-family: var(--display); font-weight: 700; }
-.counter.over { color: var(--danger); }
+
+.card-entry {
+  text-align: left;
+  cursor: pointer;
+  padding: 16px 18px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--paper-edge);
+  border-top: 5px solid var(--tent-red);
+  background: #fffdf7;
+  box-shadow: var(--shadow-sm);
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.card-entry:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-dark);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .18);
+}
+.card-entry .name {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--tent-red-dark);
+}
+.card-entry .meta {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.form-section {
+  background: rgba(255, 255, 255, .62);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.form-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+.quick-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.picker {
+  max-height: 290px;
+  overflow: auto;
+  border: 2px solid var(--paper-edge);
+  background: #fffdf7;
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  columns: 2 260px;
+  column-gap: 14px;
+}
+.picker label {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 4px 6px;
+  margin: 0;
+  break-inside: avoid;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.picker label:hover { background: rgba(238, 182, 38, .14); }
+.picker input { margin-top: 3px; accent-color: var(--tent-red); }
+.counter { font-family: var(--heading); font-weight: 700; color: var(--tent-red-dark); }
