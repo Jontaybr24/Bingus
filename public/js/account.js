@@ -1,21 +1,28 @@
-// The signed-in reader's menu bar, and the password dialogs (your own, and a reset for someone else).
+// The signed-in player's menu bar and password dialogs (own password, and Master-only password reset).
 'use strict';
 
-// ---------- userbar ----------
 function renderUserbar() {
   const bar = $('#userbar');
   if (!me) { bar.hidden = true; bar.innerHTML = ''; return; }
   bar.hidden = false;
-  const role = me.isMaster ? 'Master' : me.isKeeper ? 'Keeper' : me.isGM ? 'GM' : '';
-  bar.innerHTML = `<span class="who">Reading as <b>${esc(me.username)}</b>${role ? `<span class="role">${role}</span>` : ''}</span>
+  const role = me.isMaster ? 'Master' : me.isGM ? 'GM' : '';
+  bar.innerHTML = `<span class="who">Playing as <b>${esc(me.username)}</b>${role ? `<span class="role">${role}</span>` : ''}</span>
     <div class="navlinks">
       <a class="btn sm" href="#/">Games</a>
-      ${me.isGM ? '<a class="btn sm" href="#/gm">GM</a>' : ''}
-      <button class="btn sm" id="chpw">Password</button>
+      ${me.isGM ? '<a class="btn sm primary" href="#/gm">GM Pool</a>' : ''}
+      <button class="btn sm green install-app-btn" id="installNav" hidden>📲 Install App</button>
+      <button class="btn sm ghost" id="chpw" style="color:var(--cream);border-color:rgba(255,217,102,.65);background:rgba(8,25,61,.65)">Password</button>
       <button class="btn sm" id="logout">Sign out</button>
     </div>`;
+  $('#installNav').onclick = triggerInstallApp;
+  syncInstallButtons();
   $('#chpw').onclick = openChangePassword;
-  $('#logout').onclick = async () => { await api('/logout', { method: 'POST' }).catch(() => {}); me = null; renderUserbar(); location.hash = '#/login'; };
+  $('#logout').onclick = async () => {
+    await api('/logout', { method: 'POST' }).catch(() => {});
+    me = null;
+    renderUserbar();
+    location.hash = '#/login';
+  };
 }
 
 function openChangePassword() {
@@ -33,22 +40,25 @@ function openChangePassword() {
     if ($('#npw', modal).value !== $('#npw2', modal).value) { $('#err', modal).textContent = "The new passwords don't match"; return; }
     try {
       await api('/me/password', { method: 'POST', body: { current: $('#cur', modal).value, password: $('#npw', modal).value } });
-      closeModal(); toast('Password changed');
+      closeModal();
+      toast('Password changed');
     } catch (err) { $('#err', modal).textContent = err.message; }
   };
 }
+
 function tempPassword() {
-  const words = ['quill', 'folio', 'shelf', 'spine', 'ink', 'vellum', 'chapter', 'margin', 'index', 'atlas', 'novel', 'fable'];
+  const words = ['circus', 'juggle', 'bingus', 'clown', 'bigtop', 'ticket', 'ribbon', 'confetti', 'balloon', 'trapeze', 'star', 'marquee'];
   const pick = () => words[crypto.getRandomValues(new Uint32Array(1))[0] % words.length];
   return `${pick()}-${pick()}-${100 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900)}`;
 }
+
 function openResetPassword(id, name) {
-  const modal = openModal(`<p class="eyebrow">GM</p><h2>Reset ${esc(name)}'s password</h2>
-    <p class="muted small">They'll be signed out everywhere. Give them the new password so they can sign in, then they can change it under <b>Password</b>.</p>
+  const modal = openModal(`<p class="eyebrow">Master Account</p><h2>Reset ${esc(name)}'s password</h2>
+    <p class="muted small">They'll be signed out everywhere. Give them the temporary password so they can sign in and change it under <b>Password</b>.</p>
     <form id="rpForm">
       <div class="field"><label for="rpw">New password</label>
         <div class="row" style="flex-wrap:nowrap"><input type="text" id="rpw" minlength="6" required autocomplete="off" value="${esc(tempPassword())}">
-        <button type="button" class="btn sm" id="regen" title="Suggest another">New</button></div></div>
+        <button type="button" class="btn sm ghost" id="regen" title="Suggest another">New</button></div></div>
       <p class="error" id="err"></p>
       <button class="btn primary" type="submit">Reset password</button>
     </form>`);

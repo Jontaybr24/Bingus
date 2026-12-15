@@ -4,10 +4,8 @@ const { fail } = require('../http');
 const { db, save } = require('../store');
 const { nameOf } = require('../game');
 
-// Returns true once it has answered the request (see index.js), nothing if the request is not one of its routes.
 module.exports = async function friends(ctx) {
   const { res, route, parts, me, need, send } = ctx;
-  // --- friends: you can befriend anyone who shares a game with you; they accept the request ---
   if (route === 'GET /friends') {
     need();
     return send(res, 200, {
@@ -18,10 +16,9 @@ module.exports = async function friends(ctx) {
   }
   if (route === 'POST /friends/:id') {
     need();
-    const other = db.users[parts[1]] || fail(404, 'No such reader');
+    const other = db.users[parts[1]] || fail(404, 'No such player');
     if (other.id === me.id) fail(400, "You can't befriend yourself");
     if (me.friends.includes(other.id)) return send(res, 200, { status: 'friends' });
-    // If they already asked you, sending one back is the same as accepting.
     const theirs = db.friendRequests.find((r) => r.from === other.id && r.to === me.id);
     if (theirs) {
       db.friendRequests = db.friendRequests.filter((r) => r !== theirs);
@@ -44,7 +41,6 @@ module.exports = async function friends(ctx) {
     save();
     return send(res, 200, { status: 'friends' });
   }
-  // Declines a request to you, cancels one from you, or ends a friendship — whichever applies.
   if (route === 'DELETE /friends/:id') {
     need();
     const id = parts[1];

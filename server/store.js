@@ -1,4 +1,4 @@
-// The data store: loads data.json into `db` (one object, shared by every module), brings older files up to date, and saves.
+// The data store: loads data.json into `db` (one object, shared by every module), migrates older files, and saves.
 // Requiring this file does the start-up work, in order: load, migrate, drop expired sessions, first save, hourly copy.
 'use strict';
 const fs = require('fs');
@@ -10,8 +10,14 @@ const { BACKUP_DIR, backupFiles, backup, loud } = require('./backup');
 // ---------- storage ----------
 function emptyData() {
   return {
+    bingusVersion: 2,
     sessionsHashed: true,
-    users: dict(), sessions: dict(), games: dict(),
+    users: dict(),
+    sessions: dict(),
+    games: dict(),
+    archives: [],
+    friendRequests: [],
+    invites: [],
     tiles: DEFAULT_TILES.map((text) => ({ id: newId(), text })),
   };
 }
@@ -39,31 +45,69 @@ function load() {
     process.exit(1);
   }
 }
+
 let db = load();
-// Fields added after v0.0.0.1 (friends and invites), filled in for data files made before them.
-db.friendRequests ||= [];   // [{ from, to, at }] — pending; accepting moves both into each other's friends
-db.invites ||= [];          // [{ gameId, from, to, at }] — pending game invitations
-for (const u of Object.values(db.users)) u.friends ||= [];
-// Maps keyed by ids get no prototype, so a lookup like db.users['__proto__'] is just undefined.
-db.users = dict(db.users); db.games = dict(db.games);
-for (const g of Object.values(db.games)) { g.players = dict(g.players); for (const p of Object.values(g.players)) p.squares = dict(p.squares); }
-// Data files from before v0.0.0.5 stored raw session tokens; keep those sessions working by re-keying them by hash.
+db.friendRequests ||= [];
+db.invites ||= [];
+db.archives ||= [];
+db.tiles ||= DEFAULT_TILES.map((text) => ({ id: newId(), text }));
+
+// Migrate from legacy Bookworm data if needed:
+// - Keeper role is removed (only Master resets passwords): migrate 'keeper' -> 'gamemaster'.
+// - Replace untouched Bookworm default tiles with Bingus starter tiles.
+if (!db.bingusVersion || db.bingusVersion < 2) {
+  if (db.tiles.length && db.tiles.every((t) => /^A book |^A debut novel|^A mystery|^A fantasy|^A science fiction|^A memoir|^A graphic novel|^A retelling|^A historical|^A non-fiction|^A short story|^A banned|^A prize|^A cosy|^A horror|^A classic/i.test(t.text))) {
+    db.tiles = DEFAULT_TILES.map((text) => ({ id: newId(), text }));
+  }
+  db.bingusVersion = 2;
+}
+
+db.users = dict(db.users);
+db.games = dict(db.games);
+for (const u of Object.values(db.users)) {
+  u.friends ||= [];
+  if (u.role === 'keeper') u.role = 'gamemaster';
+}
+
+// Drop incompatible legacy Bookworm games (ones without `phase` and `pool`) after backing up, or normalize v2 games
+for (const [gid, g] of Object.entries(db.games)) {
+  if (!g.pool || !g.settings) {
+    delete db.games[gid];
+    continue;
+  }
+  g.players = dict(g.players);
+  g.votes = dict(g.votes);
+  g.dailyCards = dict(g.dailyCards);
+  for (const [day, cards] of Object.entries(g.dailyCards)) {
+    g.dailyCards[day] = dict(cards);
+    for (const c of Object.values(g.dailyCards[day])) c.squares = dict(c.squares);
+  }
+  if (g.weeklyCard) g.weeklyCard.squares = dict(g.weeklyCard.squares);
+  g.reports ||= [];
+  g.pastBingusIds ||= [];
+  g.candidates ||= [];
+}
+
 if (!db.sessionsHashed) {
   db.sessions = Object.fromEntries(Object.entries(db.sessions || {}).map(([t, v]) => [tokenKey(t), v]));
   db.sessionsHashed = true;
 }
 db.sessions = dict(db.sessions);
+
 function pruneSessions() {
   let n = 0;
-  for (const [k, s] of Object.entries(db.sessions)) if (!(s.expires > Date.now()) || !db.users[s.userId]) { delete db.sessions[k]; n++; }
+  for (const [k, s] of Object.entries(db.sessions)) {
+    if (!(s.expires > Date.now()) || !db.users[s.userId]) { delete db.sessions[k]; n++; }
+  }
   return n;
 }
 pruneSessions();
-// What the server holds now, as save() writes it (and as the hourly and pre-delete backups keep it).
+
 const dumpData = () => JSON.stringify(db, null, 2);
 function save() { writeFileSafely(DATA_FILE, dumpData()); }
 save();
-// Every hour, a copy of the data if anything has changed since the last one (the copy made at the start counts as one).
+
+// Every hour, a copy of the data if anything has changed since the last one.
 let snapped = dumpData();
 setInterval(() => {
   const text = dumpData();

@@ -1,14 +1,42 @@
-/* The version token, the version history, and the toast. */
-/* ---------- version token ---------- */
-#version {
-  position: fixed; left: 14px; bottom: 14px; z-index: 40; cursor: pointer;
-  padding: 4px 12px; border-radius: 2px; border: 1px solid #8a6a32;
-  background: linear-gradient(180deg, #e9ba38, #9f7203); color: #3a2a12;
-  font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .05em;
-  box-shadow: 0 3px 8px rgba(0,0,0,.45);
-}
-.history { list-style: none; padding: 0; margin: 0; }
-.history li { padding: 10px 0; border-bottom: 1px dotted var(--paper-edge); }
-.history li b { font-family: var(--display); font-size: 19px; }
+/* Version badge, version history, and toast notifications. */
 
-.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 18px; border-radius: var(--radius); z-index: 60; box-shadow: var(--shadow); }
+#version {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 40;
+  cursor: pointer;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-dark);
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: var(--ink);
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .45);
+}
+#version:hover { filter: brightness(1.08); }
+
+.history { list-style: none; padding: 0; margin: 0; }
+.history li { padding: 10px 0; border-bottom: 1px dashed var(--paper-edge); }
+.history li b { font-family: var(--heading); font-size: 18px; color: var(--tent-red-dark); }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--tent-red-bright), var(--tent-red-dark));
+  color: var(--cream);
+  border: 2px solid var(--gold);
+  font-family: var(--heading);
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 999px;
+  z-index: 60;
+  box-shadow: var(--shadow);
+  text-align: center;
+  max-width: calc(100vw - 32px);
+}

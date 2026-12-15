@@ -1,15 +1,15 @@
-// Settings: what the server was started with (the environment), and the tiles a brand-new pool begins with.
+// Settings: server environment options and the default Bingus starter tile pool.
 'use strict';
 const path = require('path');
 
-const PORT = Number(process.env.PORT) || 3001;
+const PORT = Number(process.env.PORT) || 3002;
 const HOST = process.env.HOST || '0.0.0.0';
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, '..', 'data'));
 const DATA_FILE = path.join(DATA_DIR, 'data.json');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
-const COOKIE = 'bw_session';
+const COOKIE = 'bingus_session';
 const SESSION_DAYS = 30;
-const MAX_BODY = 64 * 1024;
+const MAX_BODY = 128 * 1024;
 // Set TRUST_PROXY=1 only when running behind a reverse proxy you control: it makes the server believe
 // X-Forwarded-For (for rate limits) and X-Forwarded-Proto (to mark the session cookie Secure).
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
@@ -17,18 +17,49 @@ const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const MASTER_USERNAME = (process.env.MASTER_USERNAME || '').trim().toLowerCase();
 
 const DEFAULT_TILES = [
-  'A book set in a library', 'A book with a map inside', 'A debut novel', 'A book over 500 pages',
-  'A book under 200 pages', 'A book in translation', 'A book with a one-word title', 'A book published this year',
-  'A book published before 1950', 'A book by an author from a different continent', 'A mystery or thriller',
-  'A fantasy novel', 'A science fiction novel', 'A memoir or biography', 'A book of poetry', 'A graphic novel',
-  'A book recommended by a friend', 'A book with a blue cover', 'A book with an animal on the cover',
-  'A book set at sea', 'A retelling of a myth or fairy tale', 'A book that was made into a movie',
-  'A book you have been meaning to read for ages', 'A book with a number in the title', 'A historical fiction novel',
-  'A book set in a city you want to visit', 'A non-fiction book about science', 'A book with an unreliable narrator',
-  'A book with multiple narrators', 'A short story collection', 'A banned or challenged book', 'A prize winner',
-  'A book bought at an indie bookstore', 'A book borrowed from the library', 'A cosy read', 'A horror novel',
-  'A book with a food in the title', 'A classic you never read in school', 'A book set in the future',
-  'A book about books or reading',
+  'Shows up late with a drink in hand',
+  'Says "Wait, what happened?"',
+  'Starts a sentence with "To be fair..."',
+  'Checks their phone mid-conversation',
+  'Quotes a meme out loud',
+  'Says "I\'m not even tired" while yawning',
+  'Makes a terrible pun and laughs at it',
+  'Forgets what they were about to say',
+  'Complains about the weather',
+  'Asks "Wait, what day is it?"',
+  'Drops something and says "Oops"',
+  'Says "I\'ll do it in a minute"',
+  'Steals or asks for a bite of someone\'s food',
+  'Talks about needing more caffeine',
+  'Gets distracted halfway through a story',
+  'Says "Honestly..." before a hot take',
+  'Sings or hums randomly',
+  'Shows everyone something on their phone',
+  'Says "That\'s crazy" three times in one chat',
+  'Loses track of their keys, phone, or pen',
+  'Starts a tangent nobody asked for',
+  'Says "Hold on, let me check"',
+  'Brings up something from last week',
+  'Uses finger guns or dramatic hand gestures',
+  'Says "No way!" in disbelief',
+  'Struggles to open a door, lid, or wrapper',
+  'Says "I was literally just thinking that"',
+  'Takes a mysteriously long snack break',
+  'Says "Don\'t quote me on this"',
+  'Mispronounces a completely normal word',
+  'Gives an unsolicited fun fact',
+  'Says "Wait, hear me out..."',
+  'Laughs at their own joke before finishing it',
+  'Mentions how hungry they are',
+  'Says "It is what it is"',
+  'Tries to explain a joke and makes it worse',
+  'Walks into a room and forgets why',
+  'Says "Long story short" then tells a long story',
+  'Asks someone to repeat what they just said',
+  'Makes a weirdly specific pop-culture reference',
 ];
 
-module.exports = { PORT, HOST, DATA_DIR, DATA_FILE, PUBLIC_DIR, COOKIE, SESSION_DAYS, MAX_BODY, TRUST_PROXY, MASTER_USERNAME, DEFAULT_TILES };
+module.exports = {
+  PORT, HOST, DATA_DIR, DATA_FILE, PUBLIC_DIR, COOKIE, SESSION_DAYS,
+  MAX_BODY, TRUST_PROXY, MASTER_USERNAME, DEFAULT_TILES,
+};

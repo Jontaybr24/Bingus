@@ -1,45 +1,97 @@
-/* The title: a shelf of books, one letter per spine, on a plank. */
-/* ---------- title: a shelf of books, one letter per spine ---------- */
-/* --s scales the whole shelf: full size on the sign-in page, compact beside the menus everywhere else. */
+/* The Big Top Circus Marquee header. Full size on sign-in, compact beside the nav bar everywhere else. */
+
 header.top {
-  --s: .46;
-  max-width: 1280px; margin: 0 auto; padding: 14px 16px 0;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+  --s: .62;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px 16px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  flex-wrap: wrap;
 }
-body.auth-mode header.top { --s: 1; flex-direction: column; align-items: center; padding-top: 44px; }
-.shelf-title { position: relative; display: inline-flex; flex-direction: column; text-decoration: none; }
-.shelf-title h1 { margin: 0; display: flex; align-items: flex-end; gap: calc(3px * var(--s) + 1px); padding: 0 calc(14px * var(--s)); }
-.spine {
-  --h: 108px; --w: 52px; --c: #7a2e2a; --t: var(--brass-bright);
-  --b1: calc(9px * var(--s)); --b2: calc(11px * var(--s)); --b3: calc(15px * var(--s)); --b4: calc(16px * var(--s) + .5px);
-  width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s));
-  display: flex; align-items: center; justify-content: center;
+
+body.auth-mode header.top {
+  --s: 1;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 38px;
+}
+
+.marquee-brand {
   position: relative;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.10) 28%, rgba(255,255,255,.02) 55%, rgba(0,0,0,.30)),
-    var(--c);
-  border-radius: 3px 3px 1px 1px;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 2px 0 3px rgba(0,0,0,.35);
-  font-family: 'Abril Fatface', var(--display);
-  font-size: calc(var(--w) * var(--s) * .62);
-  color: var(--t);
-  text-shadow: 0 1px 0 rgba(0,0,0,.35);
-  font-weight: 400; line-height: 1;
-  transform-origin: bottom left;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, var(--tent-red-bright) 0%, var(--tent-red) 55%, var(--tent-red-dark) 100%);
+  border: calc(3px * var(--s) + 1px) solid var(--gold);
+  border-radius: calc(14px * var(--s));
+  padding: calc(16px * var(--s)) calc(26px * var(--s)) calc(10px * var(--s));
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, .52),
+    inset 0 0 0 2px rgba(255, 217, 102, .45),
+    0 0 18px rgba(238, 182, 38, .28);
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
 }
-/* The gilt bands top and bottom are borders, not hard-edged gradients: borders stay smooth on the leaning spine. */
-.spine::before, .spine::after {
-  content: ''; position: absolute; left: 0; right: 0; box-sizing: border-box; pointer-events: none;
-  height: calc(var(--b4) - var(--b1)); border: 0 solid var(--t);
+
+.marquee-brand:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, .6),
+    inset 0 0 0 2px rgba(255, 217, 102, .7),
+    0 0 24px rgba(238, 182, 38, .42);
 }
-.spine::before { top: var(--b1); border-top-width: calc(var(--b2) - var(--b1)); border-bottom-width: calc(var(--b4) - var(--b3)); }
-.spine::after { bottom: var(--b1); border-bottom-width: calc(var(--b2) - var(--b1)); border-top-width: calc(var(--b4) - var(--b3)); }
-.spine.lean { transform: rotate(5deg) translateX(calc(4px * var(--s))); margin-left: calc(6px * var(--s));
-  backface-visibility: hidden; outline: 1px solid transparent; }
-.plank {
-  height: calc(16px * var(--s) + 3px); margin-top: 0;
-  background: linear-gradient(180deg, #7a5131 0%, #5b3a24 45%, #3a2417 100%);
-  border-radius: 2px;
-  box-shadow: 0 8px 12px -4px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.15);
+
+/* Red-and-cream big-top awning stripe along the top of the marquee */
+.marquee-awning {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: calc(11px * var(--s) + 3px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cream) 0 calc(16px * var(--s)),
+    var(--tent-red-dark) calc(16px * var(--s)) calc(32px * var(--s))
+  );
+  border-bottom: 2px solid var(--gold);
 }
-.plank::after { content: ''; display: block; height: 5px; margin: calc(16px * var(--s)) 10px 0; background: rgba(0,0,0,.35); filter: blur(4px); }
+
+.marquee-brand h1 {
+  margin: calc(4px * var(--s)) 0 0;
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--s));
+  line-height: 1;
+}
+
+.marquee-letters {
+  font-family: var(--display);
+  font-size: calc(54px * var(--s));
+  letter-spacing: .08em;
+  color: var(--cream);
+  text-shadow:
+    0 calc(3px * var(--s)) 0 var(--tent-red-dark),
+    0 calc(5px * var(--s)) calc(12px * var(--s)) rgba(0, 0, 0, .55);
+}
+
+.marquee-star {
+  font-size: calc(28px * var(--s));
+  color: var(--gold-bright);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+}
+
+.marquee-sub {
+  margin-top: calc(4px * var(--s));
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: calc(13px * var(--s) + 2px);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+body:not(.auth-mode) .marquee-sub {
+  display: none;
+}

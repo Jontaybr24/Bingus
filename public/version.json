@@ -1,19 +1,32 @@
 {
-  "version": "v0.0.1",
+  "version": "v1.0.0",
   "history": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-15",
+      "notes": [
+        "Full clown & circus Big Top redesign with a royal-blue velvet stage curtain backdrop and Gold Star Free Space.",
+        "Weekly & Daily Bingus game format: one player is chosen as The Bingus (view-only on the shared Weekly Card), everyone else votes on 3 candidate Weekly Cards and stamps squares together, plus Daily Cards to catch other players doing or saying things.",
+        "Dual tile pool: Game Masters can add unlimited tiles, and players submit tiles (default 3 per player) during a GM-set submission timer.",
+        "Anonymous tile reporting to the Game Master with instant GM tile removal and automatic replacement on cards.",
+        "Full GM settings in the creation screen, including Reveal Squares at the end and weekly Continue Game with a settable next start date.",
+        "Removed leftover Bookworm book features and restricted password resets strictly to the Master account.",
+        "Added installable Progressive Web App (PWA) support with circus app icons, service worker, and an in-app Install App button, and configured dev port 3002."
+      ]
+    },
     {
       "version": "v0.0.1",
       "date": "2026-12-02",
       "notes": [
         "Color scheme updated to a circus theme (reds, yellows, and blues) to match the Bingus branding.",
-        "Removed the 'planned' state for tiles, simplifying the game mechanics to only track " 
-        ]
+        "Removed the 'planned' state for tiles, simplifying game mechanics."
+      ]
     },
     {
       "version": "v0.0.0",
       "date": "2026-12-02",
       "notes": [
-        "First prototype: Branching Bingus from Bookworm Bingo"
+        "First prototype: Branching Bingus from Bookworm Bingo."
       ]
     }
   ]

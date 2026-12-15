@@ -1,38 +1,53 @@
-/* Colors and fonts (the variables), and the rules for the page as a whole. */
+/* Clown & Circus theme tokens and stage backdrop (blue velvet curtain). */
 
 :root {
-  --base-bg: #0a2855;
-  --wood: #3a2417;
-  --wood-light: #5b3a24;
-  --paper: #fa4646;
-  --paper-2: #b51010;
-  --ink: #000000;
-  --ink-light: #ffffff;
-  --brass: #c9a45c;
-  --brass-bright: #eeba36;
-  --bingus: #38b810;
-  --forest: #2f5140;
-  --navy: #26375a;
-  --danger: #8f2d22;
-  --radius: 4px;
-  --shadow: 0 10px 30px rgba(0,0,0,.45);
-  --serif: 'EB Garamond', Georgia, serif;
-  --display: 'Cormorant Garamond', Georgia, serif;
+  --curtain-bg: #08193d;
+  --tent-red: #c82020;
+  --tent-red-dark: #8e1111;
+  --tent-red-bright: #e4352c;
+  --gold: #eeb626;
+  --gold-bright: #ffd966;
+  --gold-dark: #a67208;
+  --cream: #fff9eb;
+  --cream-2: #f6e9cc;
+  --paper-edge: #dfc693;
+  --ink: #221712;
+  --ink-muted: #665143;
+  --ink-light: #fff9eb;
+  --clown-green: #228b3b;
+  --clown-green-dark: #166428;
+  --clown-blue: #1a52b8;
+  --navy: #163063;
+  --danger: #b51f1f;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 12px 32px rgba(3, 8, 24, .55);
+  --shadow-sm: 0 3px 10px rgba(3, 8, 24, .22);
+  --body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --heading: 'Fredoka', system-ui, sans-serif;
+  --display: 'Abril Fatface', Georgia, serif;
 }
+
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+
 body {
   min-height: 100vh;
-  font-family: var(--serif);
-  font-size: 18px;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--ink);
-  background-color: var(--base-bg);
+  background-color: var(--curtain-bg);
   background-image:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 9px),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 1px, transparent 1px 37px),
-    radial-gradient(ellipse at 50% -10%, #003fad 0%, var(--base-bg) 70%);
+    radial-gradient(ellipse at 50% 0%, rgba(255, 217, 102, .12) 0%, rgba(4, 10, 28, .25) 55%, rgba(3, 7, 20, .62) 100%),
+    url('/img/blue-curtain.jpg');
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
   background-attachment: fixed;
 }
+
 button, input, textarea, select { font: inherit; color: inherit; }
-a { color: var(--bingus); }
+a { color: var(--tent-red); font-weight: 700; }
+a:hover { color: var(--tent-red-dark); }
 [hidden] { display: none !important; }

@@ -1,5 +1,19 @@
-/* The sign-in and register screen. */
-/* ---------- auth ---------- */
-.auth { max-width: 420px; margin: 30px auto; }
-.auth .switch { margin-top: 14px; font-size: 16px; }
-.linkish { background: none; border: 0; padding: 0; color: var(--bingus); text-decoration: underline; cursor: pointer; }
+/* Sign-in and register screen. */
+
+.auth {
+  max-width: 440px;
+  margin: 26px auto;
+}
+.auth .switch {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--tent-red);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
